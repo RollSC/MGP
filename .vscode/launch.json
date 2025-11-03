@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Pokec (k=16, default)",
+      "type": "cppdbg",
+      "request": "launch",
+
+      // ✅ 1) 可执行路径改成 CMake Presets 的输出目录
+      "program": "${workspaceFolder}/out/build/default/apps/KaMinPar",
+
+      // ✅ 2) 线程数不要用环境变量；直接给具体数，或用 inputs 交互输入
+      "args": [
+        "-k","16",  // 分块数
+        "-P","default", // preset: default/fast/strong/largek
+        "-e","0.03",  // 不平衡度
+        "-t","16",  // 线程
+        "--output","${workspaceFolder}/out/pokec.k16.part",
+        // "--output","${workspaceFolder}/out/er_n2000_c64.k16.part",
+        // "--output","${workspaceFolder}/out/er_n320_p15.k16.part",
+        "--graph","${workspaceFolder}/graphs/soc-pokec.metis",
+        // "--graph","${workspaceFolder}/graphs/test/er_n2000_c64.metis"
+        // "--graph","${workspaceFolder}/graphs/test/er_n320_p15.metis"
+      ],
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "externalConsole": false,
+      "stopAtEntry": false
+
+      // 可选：如果你用 CMake Tools 的【生成】按钮来编译，就不要 preLaunchTask
+      // "preLaunchTask": "CMake: configure+build (Ninja)"
+    }
+  ]
+}

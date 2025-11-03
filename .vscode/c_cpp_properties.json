@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "name": "WSL",
+      "intelliSenseMode": "linux-gcc-x64",
+      "compilerPath": "/usr/bin/g++-13",
+      "cStandard": "c11",
+      "cppStandard": "c++20",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "/home/user/libtorch/include",
+        "/home/user/libtorch/include/torch/csrc/api/include"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}",
+          "/home/user/libtorch/include",
+          "/home/user/libtorch/include/torch/csrc/api/include"
+        ]
+      }
+    }
+  ],
+  "version": 4
+}

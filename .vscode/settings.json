@@ -1,0 +1,15 @@
+{
+  // 用 Ninja 生成器（比 Make 快）： 
+  "cmake.generator": "Ninja",
+
+  // 强制用 gcc-13/g++-13（你之前做法B已经添加；这里再放一份以防丢失）
+  "cmake.configureEnvironment": {
+    "CC": "/usr/bin/gcc-13",
+    "CXX": "/usr/bin/g++-13"
+  },
+
+  "cmake.configureArgs": ["-DCMAKE_CXX_STANDARD=20"],
+  // 并行编译：两种方式选其一（都给也行）——根据机器核心数改一下
+  "cmake.parallelJobs": 16,
+  "cmake.buildArgs": ["-j", "16"]
+}

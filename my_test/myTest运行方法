@@ -1,0 +1,10 @@
+1.在 WSL 里打开终端（Ubuntu 窗口或 VSCode 的 WSL 终端），
+先进入工程目录：cd /home/user/projects/SourceCode.
+
+2.运行配置命令：cmake -S . -B build -DCMAKE_PREFIX_PATH=/home/user/libtorch. 
+这不是写进文件的内容，而是终端里执行的命令；它会在 build/ 目录生成项目的构建文件。
+
+3.编译：cmake --build build。 如果后续切换到 Release/Debug，可以加 --config Release 等。
+
+4.运行：./build/myTest。 若提示找不到 libtorch，
+先执行 export LD_LIBRARY_PATH=/home/user/libtorch/lib:$LD_LIBRARY_PATH 后再运行。
